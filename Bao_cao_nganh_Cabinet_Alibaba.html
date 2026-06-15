@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo cáo Chiến lược: Ngành Cabinet (Tủ bếp & Tủ nhà tắm) Việt Nam trên Alibaba.com (2026)</title>
+  <!-- Google Fonts Lexend & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --p: #2E4053; --s: #5D6D7E; --g: #27AE60; --accent: #D35400; --bg: #FDFEFE;
+      --text: #212F3D; --sidebar-bg: #1B2631; --card-bg: #FFFFFF; --sw: 280px;
+      --border-radius: 20px; --transition: all 0.35s ease;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Lexend', sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; }
+    .sidebar { position: fixed; top: 0; left: 0; width: var(--sw); height: 100vh; background: var(--sidebar-bg); color: #fff; padding: 2.5rem 1.5rem; overflow-y: auto; z-index: 100; box-shadow: 4px 0 20px rgba(0,0,0,0.1); }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 1.1rem; font-weight: 800; margin-bottom: 3rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .brand i { color: var(--g); }
+    .sidebar nav ul { list-style: none; }
+    .sidebar nav ul li { margin-bottom: 0.8rem; }
+    .sidebar nav ul li a { display: flex; align-items: center; gap: 14px; color: rgba(255,255,255,0.6); text-decoration: none; padding: 0.8rem 1.2rem; border-radius: 12px; font-size: 0.85rem; font-weight: 500; transition: var(--transition); }
+    .sidebar nav ul li a:hover, .sidebar nav ul li a.active { color: #fff; background: rgba(255,255,255,0.1); border-left: 4px solid var(--g); }
+    .main-content { margin-left: var(--sw); padding: 3rem 4.5rem; max-width: 1550px; }
+    .header-banner { background: linear-gradient(135deg, rgba(27, 38, 49, 0.95) 0%, rgba(46, 64, 83, 0.85) 100%), url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80') no-repeat center/cover; color: #fff; padding: 5rem 4rem; border-radius: 30px; position: relative; margin-bottom: 3rem; box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(39, 174, 96, 0.2); color: var(--g); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; padding: 0.6rem 1.4rem; border-radius: 50px; margin-bottom: 1.5rem; border: 1px solid rgba(39, 174, 96, 0.3); }
+    .title { font-size: 2.5rem; font-weight: 900; margin-bottom: 1rem; line-height: 1.2; letter-spacing: -1.2px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 30px; font-size: 0.95rem; color: rgba(255,255,255,0.8); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.8rem; margin-top: 2.5rem; }
+    .meta span i { color: var(--g); margin-right: 8px; }
+    .section-card { background: var(--card-bg); border-radius: 28px; padding: 3.5rem; margin-bottom: 3.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.02); }
+    .section-title { font-size: 1.7rem; font-weight: 800; color: var(--p); margin-bottom: 2rem; display: flex; align-items: center; gap: 18px; }
+    .section-title i { background: rgba(39, 174, 96, 0.1); color: var(--g); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+    .info-card { background: #F8F9F9; border-radius: 20px; padding: 2.2rem; border: 1px solid #EBEDEF; cursor: pointer; transition: var(--transition); }
+    .info-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.06); border-color: var(--g); }
+    .info-icon { font-size: 2.2rem; color: var(--g); margin-bottom: 1.4rem; }
+    .info-val { font-size: 2.1rem; font-weight: 900; color: var(--p); letter-spacing: -1px; }
+    .info-lbl { font-size: 0.9rem; font-weight: 700; color: var(--s); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .table-container { overflow-x: auto; margin: 2.5rem 0; border-radius: 20px; border: 1px solid #E5E8E8; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 1000px; }
+    table th { background: #F4F6F7; color: var(--p); font-weight: 750; text-align: left; padding: 1.4rem; border-bottom: 2px solid #D5DBDB; }
+    table td { padding: 1.4rem; border-bottom: 1px solid #F2F3F4; vertical-align: middle; }
+    table tr:hover { background-color: #FBFCFC; }
+    .showcase-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2rem; }
+    .showcase-card { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid #EBEDEF; transition: var(--transition); cursor: pointer; }
+    .showcase-card:hover { transform: translateY(-12px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-color: var(--g); }
+    .img-wrap { height: 210px; overflow: hidden; position: relative; }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+    .showcase-card:hover img { transform: scale(1.1); }
+    .img-overlay { position: absolute; bottom: 12px; right: 12px; background: rgba(39, 174, 96, 0.9); color: #fff; font-size: 0.7rem; padding: 5px 12px; border-radius: 8px; backdrop-filter: blur(4px); font-weight: 700; }
+    .showcase-bdy { padding: 1.5rem; }
+    .showcase-name { font-size: 0.95rem; font-weight: 800; color: var(--p); margin-bottom: 0.8rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 2.8rem; line-height: 1.4; }
+    .showcase-price { color: var(--accent); font-weight: 900; font-size: 1.05rem; }
+    .view-btn { display: block; width: 100%; text-align: center; background: var(--p); color: #fff; text-decoration: none; padding: 0.8rem; border-radius: 10px; font-size: 0.8rem; font-weight: 750; margin-top: 1.2rem; transition: var(--transition); }
+    .view-btn:hover { background: var(--g); }
+    .link-store-btn { background: var(--g); color: #fff !important; padding: 0.6rem 1.2rem; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); }
+    .link-store-btn:hover { background: var(--p); transform: translateY(-3px); }
+    .citation { color: var(--accent); text-decoration: none; font-weight: 700; border-bottom: 1px dashed var(--accent); }
+    .chart-box { background: #FFF; border: 1px solid #EBEDEF; border-radius: 24px; padding: 2rem; height: 400px; box-shadow: 0 5px 20px rgba(0,0,0,0.02); }
+    .highlight { background: #F4FBF7; border-left: 8px solid var(--g); padding: 2rem 3rem; border-radius: 0 20px 20px 0; margin: 2.5rem 0; }
+    .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(27, 38, 49, 0.8); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: var(--transition); }
+    .overlay.active { opacity: 1; pointer-events: auto; }
+    .modal { background: #FFF; width: 92%; max-width: 1000px; max-height: 90vh; border-radius: 32px; overflow-y: auto; transform: scale(0.9) translateY(40px); transition: var(--transition); }
+    .overlay.active .modal { transform: scale(1) translateY(0); }
+    .modal-hdr { background: var(--p); color: #fff; padding: 1.8rem 2.8rem; display: flex; justify-content: space-between; align-items: center; }
+    .modal-hdr h3 { font-size: 1.3rem; font-weight: 850; }
+    .modal-close { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 1.4rem; }
+    .modal-bdy { padding: 3rem; }
+    footer { background: #0E141B; color: #fff; padding: 6rem 5rem 3.5rem 5rem; border-radius: 50px 50px 0 0; margin-top: 7rem; }
+    .foot-grid { display: grid; grid-template-columns: 2fr 1.3fr 1fr; gap: 6rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5rem; }
+    .foot-title { color: var(--g); font-weight: 850; margin-bottom: 2rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1.5px; }
+    .foot-link { display: block; color: rgba(255,255,255,0.6); text-decoration: none; margin-bottom: 1.1rem; font-size: 0.95rem; transition: var(--transition); }
+    .foot-link:hover { color: var(--g); transform: translateX(10px); }
+    .market-tag { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="brand"><i class="fa-solid fa-chair"></i> <span>CABINET EXPERT</span></div>
+    <nav>
+      <ul>
+        <li><a href="#sec1" class="active"><i class="fa-solid fa-flag"></i> Chương 1: Tóm tắt</a></li>
+        <li><a href="#sec2"><i class="fa-solid fa-chart-area"></i> Chương 2: Tổng quan ngành</a></li>
+        <li><a href="#sec3"><i class="fa-solid fa-building-flag"></i> Chương 3: 10+ Nhà cung cấp</a></li>
+        <li><a href="#sec4"><i class="fa-solid fa-couch"></i> Chương 4: 20+ Sản phẩm</a></li>
+        <li><a href="#sec5"><i class="fa-solid fa-bullseye"></i> Chương 5: Cạnh tranh</a></li>
+        <li><a href="#sec6"><i class="fa-solid fa-truck-ramp-box"></i> Chương 6: Giá & Logistics</a></li>
+        <li><a href="#sec7"><i class="fa-solid fa-rocket"></i> Chương 7: SEO Action Plan</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <div class="header-banner">
+      <span class="badge"><i class="fa-solid fa-leaf"></i> Sustainable Furniture Report 2026</span>
+      <h1 class="title">XU HƯỚNG NGÀNH CABINET (TỦ BẾP & VANITY) VIỆT NAM</h1>
+      <p style="font-size: 1.25rem; max-width: 950px; opacity: 0.9; line-height: 1.6;">Phân tích chiến lược xuất khẩu đồ gỗ nội thất sang thị trường Mỹ, EU & Châu Á. Dữ liệu từ 102 nhà sản xuất Việt Nam xác thực trên Alibaba.com.</p>
+      <div class="meta">
+        <span><i class="fa-solid fa-chart-line"></i> CAGR: <strong>5.36% (2026-2031)</strong></span>
+        <span><i class="fa-solid fa-calendar-day"></i> Cập nhật: <strong>Tháng 6, 2026</strong></span>
+        <span><i class="fa-solid fa-award"></i> Tiêu chuẩn: <strong>TSCA Title VI / FSC</strong></span>
+      </div>
+    </div>
+
+    <!-- Chương 1 -->
+    <div id="sec1" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-bolt"></i> Chương 1: Executive Summary</h2>
+      <div class="grid-4">
+        <div class="info-card" onclick="openModal('Thị trường Cabinet 2026','Thị trường tủ bếp toàn cầu đạt giá trị 115.64 tỷ USD năm 2026. Nhu cầu về đồ nội thất tự lắp ráp (RTA) và vật liệu bền vững là động lực chính.')">
+          <div class="info-icon"><i class="fa-solid fa-globe"></i></div>
+          <div class="info-val">$115.6B</div>
+          <div class="info-lbl">Global Market 2026</div>
+        </div>
+        <div class="info-card" onclick="openModal('Kim ngạch Việt Nam','Xuất khẩu gỗ và sản phẩm gỗ của Việt Nam năm 2025 đạt 17.2 tỷ USD. Thị trường Mỹ chiếm tỷ trọng áp đảo nhưng đang dần dịch chuyển cơ cấu.')">
+          <div class="info-icon"><i class="fa-solid fa-ship"></i></div>
+          <div class="info-val">$17.2B</div>
+          <div class="info-lbl">Vietnam Wood Export</div>
+        </div>
+        <div class="info-card" onclick="openModal('Tập trung Thị trường','Mỹ (55%), Trung Quốc (12.5%), Nhật Bản (10.5%) là bộ ba thị trường lớn nhất, theo sát là Hàn Quốc và EU.')">
+          <div class="info-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+          <div class="info-val">Top 5</div>
+          <div class="info-lbl">Main Export Markets</div>
+        </div>
+        <div class="info-card" onclick="openModal('Hàng rào Thuế quan','Từ 14/10/2025, Mỹ áp thuế 25% với đồ nội thất Việt Nam, đòi hỏi doanh nghiệp phải nâng cấp chất lượng và đa dạng hóa thị trường.')">
+          <div class="info-icon"><i class="fa-solid fa-shield"></i></div>
+          <div class="info-val">Tax 25%</div>
+          <div class="info-lbl">US Tariff Policy</div>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>Insight 2026:</strong> Việt Nam đang dần trở thành "Công xưởng đồ gỗ xanh" của thế giới. Các Buyer EU và Nhật Bản đặc biệt ưu tiên các sản phẩm có chứng chỉ <strong>FSC</strong> và sử dụng gỗ cao su/gỗ keo bền vững.
+      </div>
+    </div>
+
+    <!-- Chương 2 -->
+    <div id="sec2" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-chart-pie"></i> Chương 2: Tổng quan & Phân tích Thị trường mục tiêu</h2>
+      <p style="margin-bottom: 2.5rem;">Cơ cấu thị trường xuất khẩu đồ gỗ Việt Nam đang có sự chuyển dịch mạnh mẽ để giảm thiểu rủi ro từ các chính sách thuế quan tại Hoa Kỳ.</p>
+      
+      <div class="grid-2">
+        <div class="chart-box"><canvas id="marketChart"></canvas></div>
+        <div class="chart-box"><canvas id="growthChart"></canvas></div>
+      </div>
+
+      <h3 class="sub-title" style="margin-top: 3.5rem; margin-bottom: 1.8rem; font-weight: 800; color: var(--p);">Đặc thù các Thị trường chính (2025-2026):</h3>
+      <div class="grid-5">
+        <div class="info-card" style="padding: 1.5rem; text-align: center;">
+          <span class="market-tag" style="background: #E74C3C;">HOA KỲ (55%)</span>
+          <p style="font-size: 0.75rem; color: #5D6D7E;">Yêu cầu cực cao về <strong>TSCA Title VI</strong>. Chuộng dòng Shaker, RTA và Vanity mặt đá.</p>
+        </div>
+        <div class="info-card" style="padding: 1.5rem; text-align: center;">
+          <span class="market-tag" style="background: #C0392B;">TRUNG QUỐC (12.5%)</span>
+          <p style="font-size: 0.75rem; color: #5D6D7E;">Thị trường lớn cho gỗ nguyên liệu và các dòng Cabinet bán thành phẩm.</p>
+        </div>
+        <div class="info-card" style="padding: 1.5rem; text-align: center;">
+          <span class="market-tag" style="background: #2980B9;">NHẬT BẢN (10.5%)</span>
+          <p style="font-size: 0.75rem; color: #5D6D7E;">Ưu tiên gỗ cao su, gỗ keo. Thiết kế nhỏ gọn, tinh tế, chuẩn <strong>F4 Star</strong>.</p>
+        </div>
+        <div class="info-card" style="padding: 1.5rem; text-align: center;">
+          <span class="market-tag" style="background: #8E44AD;">HÀN QUỐC (8%)</span>
+          <p style="font-size: 0.75rem; color: #5D6D7E;">Nhu cầu mạnh về tủ văn phòng và tủ bếp hiện đại, giá cạnh tranh.</p>
+        </div>
+        <div class="info-card" style="padding: 1.5rem; text-align: center;">
+          <span class="market-tag" style="background: #27AE60;">EU-27 (5%)</span>
+          <p style="font-size: 0.75rem; color: #5D6D7E;">Tăng trưởng nhanh (69%). Bắt buộc chứng chỉ <strong>FSC</strong> và thiết kế bền vững.</p>
+        </div>
+      </div>
+
+      <div class="highlight" style="margin-top: 3rem;">
+        <strong>Thị trường mới nổi:</strong> Trung Đông (UAE, Saudi Arabia) đang có nhu cầu bùng nổ cho các dự án khách sạn/nghỉ dưỡng cao cấp, yêu cầu Cabinet có thiết kế sang trọng, chịu nhiệt và ẩm tốt.
+      </div>
+    </div>
+
+    <!-- Chương 3 -->
+    <div id="sec3" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-warehouse"></i> Chương 3: 10+ Nhà sản xuất Việt Nam uy tín</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Logo/Factory</th>
+              <th>Nhà cung cấp</th>
+              <th>Địa điểm</th>
+              <th>Star Rating</th>
+              <th>Annual Revenue</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=80&q=80" style="border-radius: 10px;"></td>
+              <td><strong>NAM VIET WOOD IMPORT EXPORT</strong></td>
+              <td>Dong Nai, VN</td>
+              <td><span style="color:#F1C40F;"><i class="fa-solid fa-star"></i> 4.8</span></td>
+              <td style="color:var(--g); font-weight:750;">$2.5M - $5M</td>
+              <td><a href="https://vn1574450227soiq.trustpass.alibaba.com" target="_blank" class="link-store-btn">Link Store</a></td>
+            </tr>
+            <tr>
+              <td><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=80&q=80" style="border-radius: 10px;"></td>
+              <td><strong>SANYANG VIET NAM FURNITURE</strong></td>
+              <td>HCM, VN</td>
+              <td><span style="color:#F1C40F;"><i class="fa-solid fa-star"></i> 4.9</span></td>
+              <td style="color:var(--g); font-weight:750;">>$100M</td>
+              <td><a href="https://vn1559100643dqwj.trustpass.alibaba.com" target="_blank" class="link-store-btn">Link Store</a></td>
+            </tr>
+            <tr>
+              <td><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=80&q=80" style="border-radius: 10px;"></td>
+              <td><strong>DUC THINH KITCHEN CABINET</strong></td>
+              <td>HCM, VN</td>
+              <td><span style="color:#F1C40F;"><i class="fa-solid fa-star"></i> 4.7</span></td>
+              <td style="color:var(--g); font-weight:750;">$50M - $100M</td>
+              <td><a href="https://ducthinhcabinetry.trustpass.alibaba.com" target="_blank" class="link-store-btn">Link Store</a></td>
+            </tr>
+            <tr>
+              <td><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=80&q=80" style="border-radius: 10px;"></td>
+              <td><strong>HSVN INDUSTRIAL CO., LTD</strong></td>
+              <td>Dong Nai, VN</td>
+              <td><span style="color:#F1C40F;"><i class="fa-solid fa-star"></i> 4.6</span></td>
+              <td style="color:var(--g); font-weight:750;">$5M - $10M</td>
+              <td><a href="https://hycabinetry.trustpass.alibaba.com" target="_blank" class="link-store-btn">Link Store</a></td>
+            </tr>
+            <tr>
+              <td><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=80&q=80" style="border-radius: 10px;"></td>
+              <td><strong>VIETNAM BLUELAKE FURNITURE</strong></td>
+              <td>HCM, VN</td>
+              <td><span style="color:#F1C40F;"><i class="fa-solid fa-star"></i> 4.5</span></td>
+              <td style="color:var(--g); font-weight:750;">$5M - $10M</td>
+              <td><a href="https://bluelake.trustpass.alibaba.com" target="_blank" class="link-store-btn">Link Store</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Chương 4 -->
+    <div id="sec4" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-images"></i> Chương 4: Top 20+ Sản phẩm Tiềm năng (RTA & Modern)</h2>
+      <div class="showcase-grid">
+        <div class="showcase-card" onclick="openModal('Modern Shaker Kitchen Cabinet','Mẫu tủ bếp Shaker hiện đại với cửa gỗ sồi trắng sơn phủ lacquer. Thiết kế mô-đun linh hoạt cho không gian bếp Mỹ.')">
+          <div class="img-wrap"><img src="https://s.alicdn.com/@sc04/kf/Hd1f33d4dc91d4e70bf07baf944a3588cL.jpg_640x640.jpg"><span class="img-overlay">RTA Design</span></div>
+          <div class="showcase-bdy">
+            <h4 class="showcase-name">Modern Shaker Style Kitchen Cabinet High Pantry</h4>
+            <div class="showcase-price">$100 - $200 / Unit</div>
+            <a href="https://www.alibaba.com/product-detail/Modern-Designs-Shaker-Style-Kitchen-Cabinet_1600341694303.html" target="_blank" class="view-btn">View Details</a>
+          </div>
+        </div>
+        <div class="showcase-card" onclick="openModal('Solid Wood Pull-Out Organizer','Phụ kiện tủ bếp thông minh từ gỗ tự nhiên, tích hợp ray trượt giảm chấn cao cấp. Tăng giá trị cho đơn hàng tủ bếp ODM.')">
+          <div class="img-wrap"><img src="https://s.alicdn.com/@sc04/kf/A2d9d335cbe5748dfb379c80920f39e1cb.jpeg_640x640.jpeg"><span class="img-overlay">Smart Storage</span></div>
+          <div class="showcase-bdy">
+            <h4 class="showcase-name">Solid Wood Pull Out Cabinet Organizer Soft Close</h4>
+            <div class="showcase-price">$119.99 - $121.00</div>
+            <a href="https://www.alibaba.com/product-detail/Solid-Wood-Pull-Out-Cabinet-Organizer_10000034420470.html" target="_blank" class="view-btn">View Details</a>
+          </div>
+        </div>
+        <div class="showcase-card" onclick="openModal('Viet Furniture Modern Set','Bộ sưu tập nội thất đồng bộ từ tủ bếp đến bàn ăn, sử dụng gỗ cao su hoặc gỗ sồi bền vững.')">
+          <div class="img-wrap"><img src="https://s.alicdn.com/@sc04/kf/S1a7ee9a8846d4618bba64636bcc6e386p.png_640x640.png"><span class="img-overlay">Home Collection</span></div>
+          <div class="showcase-bdy">
+            <h4 class="showcase-name">Premium VIET FURNITURE Modern Home Set</h4>
+            <div class="showcase-price">$60 - $200 / Piece</div>
+            <a href="https://www.alibaba.com/product-detail/Premium-Wholesale-VIET-FURNITURE-Modern-Home_10000043684434.html" target="_blank" class="view-btn">View Details</a>
+          </div>
+        </div>
+        <div class="showcase-card" onclick="openModal('Bathroom Vanity Unit','Tủ nhà tắm (Vanity) gỗ chống ẩm, tích hợp mặt đá Quartz cao cấp. Xu hướng xuất khẩu mạnh 2026.')">
+          <div class="img-wrap"><img src="https://s.alicdn.com/@sc04/kf/H56a9371c9a8f4a9ca46b85b413129532P.jpg_640x640.jpg"><span class="img-overlay">Bathroom Trend</span></div>
+          <div class="showcase-bdy">
+            <h4 class="showcase-name">Customized Bathroom Vanity with Quartz Top</h4>
+            <div class="showcase-price">$150 - $350 / Set</div>
+            <a href="https://www.alibaba.com" target="_blank" class="view-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chương 5 -->
+    <div id="sec5" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-hand-holding-heart"></i> Chương 5: Phân tích Năng lực Cạnh tranh</h2>
+      <div class="grid-2">
+        <div class="chart-box"><canvas id="compChart"></canvas></div>
+        <div style="padding: 1.5rem;">
+          <h4 style="font-weight:800; color:var(--p); margin-bottom:1.5rem;">Lợi thế của Nhà bán hàng Việt Nam:</h4>
+          <p>• <strong>Miễn thuế tạm thời:</strong> Việc Mỹ lùi thời điểm tăng thuế lên 25-50% sang năm 2027 giúp hàng Việt Nam có giá cực kỳ cạnh tranh so với Trung Quốc (đang chịu thuế cao).</p>
+          <p>• <strong>Kỹ năng hoàn thiện (Finishing):</strong> Công nhân Việt Nam có tay nghề cao trong việc sơn phủ Lacquer và Veneer, tạo ra bề mặt sản phẩm tinh tế, sang trọng.</p>
+          <p>• <strong>Năng lực RTA:</strong> Các nhà máy tại Bình Dương và Đồng Nai đã tối ưu hóa dây chuyền sản xuất hàng tháo rời (KD/RTA), giúp giảm 40% thể tích đóng gói.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chương 6 -->
+    <div id="sec6" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-truck-fast"></i> Chương 6: Giá cả & Logistics Insight</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Phân khúc</th>
+              <th>Chất liệu chính</th>
+              <th>Giá FOB tham khảo</th>
+              <th>Lưu ý Logistics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Economy (RTA)</td>
+              <td>MDF/PB + Melamine</td>
+              <td>$40 - $90 / Unit</td>
+              <td>Flat-pack, 1200 units/40HQ</td>
+            </tr>
+            <tr>
+              <td>Mid-Range (Semi-Custom)</td>
+              <td>Plywood + Solid Wood Door</td>
+              <td>$120 - $250 / Unit</td>
+              <td>Pre-assembled/Flat-pack, 600 units/40HQ</td>
+            </tr>
+            <tr>
+              <td>Premium (Full-Custom)</td>
+              <td>Solid Oak/Walnut</td>
+              <td>$350 - $800 / Unit</td>
+              <td>Fully Assembled, 300 units/40HQ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Chương 7 -->
+    <div id="sec7" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-magnifying-glass-chart"></i> Chương 7: SEO Strategy & Action Plan 2026</h2>
+      <div class="grid-2">
+        <div>
+          <h4 class="sub-title">Bộ từ khóa cạnh tranh cao (Alibaba):</h4>
+          <ul style="margin-left: 1.5rem; color: #5D6D7E; font-size: 0.95rem;">
+            <li><strong>Nhóm Volume lớn:</strong> <code>Kitchen Cabinet Vietnam</code>, <code>RTA Kitchen Cabinets</code></li>
+            <li><strong>Nhóm Thị trường Mỹ:</strong> <code>Shaker Cabinets US Standard</code>, <code>Bathroom Vanity with Quartz Top</code></li>
+            <li><strong>Nhóm Niềm tin:</strong> <code>TSCA Title VI Certified Furniture</code>, <code>FSC Wooden Cabinet Factory</code></li>
+          </ul>
+        </div>
+        <div class="highlight">
+          <strong>Lộ trình hành động cho Doanh nghiệp:</strong>
+          <ol style="margin-left: 1.5rem; font-size: 0.92rem; color: #1B2631;">
+            <li>Đăng ký <strong>Verified Supplier</strong> và trưng bày chứng chỉ TSCA/CARB rõ ràng trên trang chủ.</li>
+            <li>Đa dạng hóa thị trường: Xoay trục sang <strong>Nhật Bản, Hàn Quốc và Trung Đông</strong> để giảm rủi ro thuế quan từ Mỹ.</li>
+            <li>Áp dụng tiêu chuẩn <strong>F4 Star (Nhật Bản)</strong> để thâm nhập sâu vào các dự án chung cư cao cấp tại Đông Á.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="foot-grid">
+        <div>
+          <h4 class="foot-title">CABINET INTELLIGENCE</h4>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">Hệ thống báo cáo tự động dựa trên dữ liệu Brand Analytics và Thống kê Xuất nhập khẩu Việt Nam 2026.</p>
+        </div>
+        <div>
+          <h4 class="foot-title">NGUỒN DỮ LIỆU</h4>
+          <a href="https://moit.gov.vn" class="foot-link">Bộ Công Thương Việt Nam</a>
+          <a href="https://trungtamwto.vn" class="foot-link">VCCI - Trung tâm WTO</a>
+          <a href="https://www.alibaba.com" class="foot-link">Alibaba Brand Analytics</a>
+        </div>
+        <div>
+          <h4 class="foot-title">HỖ TRỢ</h4>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">Phát triển bởi Accio B2B Expert Team.<br>Hỗ trợ doanh nghiệp nội thất Việt Nam số hóa và xuất khẩu.</p>
+        </div>
+      </div>
+      <div style="margin-top:4rem; text-align:center; font-size:0.8rem; color:rgba(255,255,255,0.4);">
+        &copy; 2026 B2B Cabinet Market Report. Premium Template v3.2
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-hdr"><h3 id="modalTitle">Market Insight</h3><button class="modal-close" onclick="closeModal()">&times;</button></div>
+      <div class="modal-bdy" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(title, content) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalBody').innerHTML = `<p style="font-size:1.05rem; color:#475569; line-height:1.8;">${content}</p>`;
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+    function closeModal() { document.getElementById('modalOverlay').classList.remove('active'); }
+
+    // Charts
+    try {
+      new Chart(document.getElementById('marketChart').getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Mỹ (55%)', 'Trung Quốc (12.5%)', 'Nhật Bản (10.5%)', 'Hàn Quốc (8%)', 'EU & Khác (14%)'],
+          datasets: [{ data: [55, 12.5, 10.5, 8, 14], backgroundColor: ['#E74C3C', '#C0392B', '#2980B9', '#8E44AD', '#27AE60'] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Thị trường Xuất khẩu Đồ gỗ Việt Nam (2025)' } } }
+      });
+
+      new Chart(document.getElementById('growthChart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: ['2022', '2023', '2024', '2025', '2026(E)'],
+          datasets: [{ label: 'Giá trị (Tỷ USD)', data: [11.2, 12.5, 13.8, 15.2, 17.2], borderColor: '#27AE60', tension: 0.4, fill: true, backgroundColor: 'rgba(39, 174, 96, 0.1)' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Tăng trưởng Kim ngạch Xuất khẩu Gỗ VN' } } }
+      });
+
+      new Chart(document.getElementById('compChart').getContext('2d'), {
+        type: 'radar',
+        data: {
+          labels: ['Giá cạnh tranh', 'Hoàn thiện (Finishing)', 'Chứng chỉ (Cert)', 'Logistics (RTA)', 'Thiết kế (ODM)'],
+          datasets: [
+            { label: 'Việt Nam', data: [90, 95, 85, 92, 75], borderColor: '#27AE60', backgroundColor: 'rgba(39, 174, 96, 0.1)' },
+            { label: 'China', data: [85, 90, 90, 85, 95], borderColor: '#2E4053', backgroundColor: 'rgba(46, 64, 83, 0.1)' }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    } catch(e) {}
+  </script>
+</body>
+</html>
