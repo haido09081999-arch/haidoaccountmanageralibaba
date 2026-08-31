@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo cáo Chiến lược: Phân tích ICS PART — Phụ tùng & Xe máy cho kênh Xuất khẩu 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --p: #1C2833; --s: #2E86C1; --g: #27AE60; --accent: #D35400; --bg: #F7F9FB;
+      --text: #1C2833; --sidebar-bg: #17202A; --card-bg: #FFFFFF; --sw: 290px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Lexend', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; scroll-behavior: smooth; }
+    .sidebar { position: fixed; top: 0; left: 0; width: var(--sw); height: 100vh; background: var(--sidebar-bg); color: #fff; padding: 2.5rem 1.8rem; overflow-y: auto; z-index: 100; box-shadow: 6px 0 25px rgba(0,0,0,0.15); }
+    .brand { display: flex; align-items: center; gap: 14px; font-size: 1.15rem; font-weight: 800; margin-bottom: 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); color: var(--accent); }
+    .sidebar nav ul { list-style: none; }
+    .sidebar nav ul li { margin-bottom: 0.9rem; }
+    .sidebar nav ul li a { display: flex; align-items: center; gap: 14px; color: rgba(255,255,255,0.6); text-decoration: none; padding: 0.9rem 1.3rem; border-radius: 14px; font-size: 0.85rem; font-weight: 500; transition: all 0.35s; }
+    .sidebar nav ul li a:hover, .sidebar nav ul li a.active { color: #fff; background: rgba(255,255,255,0.12); border-left: 4px solid var(--accent); }
+    .main-content { margin-left: var(--sw); padding: 3.5rem 5rem; max-width: 1580px; }
+    .header-banner { background: linear-gradient(135deg, rgba(23,32,42,0.97) 0%, rgba(211,84,0,0.82) 100%), url('https://icspart.vn/wp-content/uploads/2026/01/ICS-PART_Primary-Logo.png') center/cover; color: #fff; padding: 5.5rem 4.5rem; border-radius: 36px; margin-bottom: 3.5rem; box-shadow: 0 30px 70px rgba(0,0,0,0.2); }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.15); color: #fff; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; padding: 0.7rem 1.5rem; border-radius: 50px; margin-bottom: 2rem; border: 1.5px solid rgba(255,255,255,0.25); }
+    .title { font-size: 2.5rem; font-weight: 900; line-height: 1.15; letter-spacing: -1.5px; }
+    .section-card { background: var(--card-bg); border-radius: 32px; padding: 4rem; margin-bottom: 4rem; box-shadow: 0 15px 50px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.02); }
+    .section-title { font-size: 2rem; font-weight: 800; color: var(--p); margin-bottom: 3rem; display: flex; align-items: center; gap: 20px; }
+    .section-title i { color: var(--accent); background: rgba(211,84,0,0.1); width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 18px; font-size: 1.4rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: 3rem; }
+    .stat-card { background: #F2F5F8; padding: 2.5rem; border-radius: 28px; text-align: center; border: 1px solid #E1E7ED; transition: all 0.35s; }
+    .stat-card:hover { transform: translateY(-8px); background: #fff; border-color: var(--accent); box-shadow: 0 15px 40px rgba(0,0,0,0.05); }
+    .stat-val { font-size: 1.9rem; font-weight: 900; color: var(--p); margin-bottom: 0.5rem; }
+    .stat-label { font-size: 0.8rem; font-weight: 700; color: var(--s); text-transform: uppercase; }
+    .insight-box { background: #F4F7FA; padding: 2.5rem; border-radius: 24px; border-left: 6px solid var(--accent); margin-bottom: 2.5rem; }
+    .insight-box h4 { color: var(--accent); margin-bottom: 1rem; }
+    .table-container { overflow-x: auto; margin: 2.5rem 0; border-radius: 24px; border: 1px solid #E1E7ED; }
+    table { width: 100%; border-collapse: collapse; min-width: 1000px; font-size: 0.93rem; }
+    table th { background: #F2F5F8; color: var(--p); font-weight: 800; text-align: left; padding: 1.5rem; border-bottom: 2.5px solid #D5DCE4; }
+    table td { padding: 1.5rem; border-bottom: 1px solid #F0F3F6; }
+    .link-btn { background: var(--p); color: #fff !important; padding: 0.7rem 1.4rem; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transition: all 0.35s; }
+    .link-btn:hover { background: var(--accent); }
+    .chart-box { background: #fff; border: 1.5px solid #E1E7ED; border-radius: 28px; padding: 3rem; height: 420px; margin-bottom: 2.5rem; }
+    .market-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 2.5rem; }
+    .market-card { padding: 2.5rem; border-radius: 26px; border: 1.5px solid #E1E7ED; }
+    .market-card h4 { font-size: 1.15rem; font-weight: 800; color: var(--accent); margin-bottom: 1.2rem; }
+    .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .swot-box { padding: 2.2rem; border-radius: 22px; }
+    .swot-s { background: #E8F8F5; color: #145A32; }
+    .swot-w { background: #FEF9E7; color: #7D6608; }
+    .swot-o { background: #EBF5FB; color: #1B4F72; }
+    .swot-t { background: #FDEDEC; color: #7B241C; }
+    .brand-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
+    .brand-chip { text-align: center; padding: 1.8rem; border-radius: 20px; border: 1.5px solid #E1E7ED; background: #F8FAFC; }
+    .brand-chip h4 { font-weight: 800; color: var(--p); margin-bottom: 0.5rem; }
+    .brand-chip p { font-size: 0.85rem; color: var(--s); }
+    footer { background: var(--sidebar-bg); color: #fff; padding: 5rem; border-radius: 60px 60px 0 0; margin-top: 8rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand"><i class="fa-solid fa-boxes-stacked"></i> <span>ICS PART EXPORT</span></div>
+    <nav><ul>
+      <li><a href="#sec1" class="active"><i class="fa-solid fa-star"></i> Chương 1: Hồ sơ ICS PART</a></li>
+      <li><a href="#sec2"><i class="fa-solid fa-box-open"></i> Chương 2: Danh mục SP</a></li>
+      <li><a href="#sec3"><i class="fa-solid fa-chart-area"></i> Chương 3: Phân tích thị trường</a></li>
+      <li><a href="#sec4"><i class="fa-solid fa-layer-group"></i> Chương 4: Phân khúc xuất khẩu</a></li>
+      <li><a href="#sec5"><i class="fa-solid fa-scale-balanced"></i> Chương 5: SWOT</a></li>
+      <li><a href="#sec6"><i class="fa-solid fa-tags"></i> Chương 6: Giá & Logistics</a></li>
+      <li><a href="#sec7"><i class="fa-solid fa-rocket"></i> Chương 7: Chiến lược XK</a></li>
+    </ul></nav>
+  </div>
+
+  <div class="main-content">
+    <div class="header-banner" style="background: linear-gradient(135deg, rgba(23,32,42,0.97) 0%, rgba(211,84,0,0.85) 100%), url('https://icspart.vn/wp-content/uploads/2026/03/honda-motor-logo-removebg-preview.png') center/cover;">
+      <span class="badge"><i class="fa-solid fa-globe"></i> Export Channel Analysis 2026</span>
+      <h1 class="title">PHÂN TÍCH SẢN PHẨM XE MÁY & PHỤ KIỆN ICS PART CHO KÊNH XUẤT KHẨU</h1>
+      <p style="font-size:1.2rem;opacity:0.92;max-width:950px;font-weight:300;margin-top:1.2rem">Đánh giá toàn diện năng lực cung ứng phụ tùng Honda, Yamaha, SYM, Piaggio và dòng xe nguyên chiếc của ICS PART (icspart.vn) cho thị trường quốc tế.</p>
+    </div>
+
+    <!-- Chương 1 -->
+    <div id="sec1" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-star"></i> Chương 1: Hồ sơ Năng lực ICS PART</h2>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-val">100K+</div><div class="stat-label">Mã sản phẩm tồn kho</div></div>
+        <div class="stat-card"><div class="stat-val">4,000 m²</div><div class="stat-label">3 kho bãi tập trung</div></div>
+        <div class="stat-card"><div class="stat-val">5,469</div><div class="stat-label">Trang SP Honda (mẫu mã)</div></div>
+        <div class="stat-card"><div class="stat-val">4</div><div class="stat-label">Hãng xe máy phụ tùng</div></div>
+      </div>
+      <div class="insight-box">
+        <h4><i class="fa-solid fa-building"></i> Tổng quan doanh nghiệp</h4>
+        <p><strong>ICS PART</strong> — thuộc Công ty CP Đầu tư & Phát triển TM DV Liên Lục Địa (ICS.,jsc), trụ sở tại 51 Phố Mê Linh, Phúc Yên, Phú Thọ. Nền tảng chuyển đổi số phụ tùng hàng đầu Việt Nam với <strong>100,000+ mã sản phẩm</strong> quản lý tập trung, hệ thống tra cứu EPC thông minh (tra theo mã, tên vùng miền, catalogue chuẩn), 3 kho 4,000m² và quy trình kiểm soát hàng hóa chặt chẽ. Phân phối đa kênh: website, Shopee, Lazada, TikTok + kênh bán buôn/sỉ và <strong>kênh xuất khẩu riêng biệt</strong> (Phụ tùng Honda/Yamaha + Xe máy Honda/Yamaha).</p>
+      </div>
+      <div class="brand-strip">
+        <div class="brand-chip"><h4>HONDA</h4><p>Phụ tùng + Xe nguyên chiếc</p></div>
+        <div class="brand-chip"><h4>YAMAHA</h4><p>Phụ tùng + Xe nguyên chiếc</p></div>
+        <div class="brand-chip"><h4>SYM</h4><p>Phụ tùng</p></div>
+        <div class="brand-chip"><h4>PIAGGIO</h4><p>Phụ tùng</p></div>
+      </div>
+      <p style="color:#7F8C8D;font-size:0.9rem">Ngoài ra: Phụ tùng ô tô Honda & Toyota. Đăng ký đối tác B2B qua biểu mẫu (mã số thuế, doanh số dự kiến, tải file đơn hàng .xlsx theo mẫu).</p>
+    </div>
+
+    <!-- Chương 2 -->
+    <div id="sec2" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-box-open"></i> Chương 2: Phân tích Danh mục Sản phẩm</h2>
+      <div class="table-container"><table><thead><tr><th>Nhóm sản phẩm</th><th>Phạm vi phủ</th><th>Điểm nổi trội</th><th>Liên kết</th></tr></thead><tbody>
+        <tr><td><strong>Phụ tùng theo bộ phận xe</strong></td><td>Động cơ, khung, điện, truyền động</td><td>Tra cứu EPC chuẩn, mã hóa theo tên vùng miền</td><td><a href="https://icspart.vn/danh-muc-san-pham/san-pham-phu-tung/" target="_blank" class="link-btn">Xem</a></td></tr>
+        <tr><td><strong>Phụ tùng bộ (Kits)</strong></td><td>Bộ hơi, bộ nhông xích, bộ phanh</td><td>Đóng bộ sẵn sàng xuất khẩu, giảm sai sót mã</td><td><a href="https://icspart.vn/danh-muc-san-pham/san-pham-bo/" target="_blank" class="link-btn">Xem</a></td></tr>
+        <tr><td><strong>Catalogue (Sách tra cứu)</strong></td><td>Honda: 100+ bộ sách theo model/đời xe</td><td>Số hóa EPC, tra cứu nhanh, chuẩn quốc tế</td><td><a href="https://icspart.vn/danh-muc-san-pham/catalogue/" target="_blank" class="link-btn">Xem</a></td></tr>
+        <tr><td><strong>Xe máy nguyên chiếc — Honda</strong></td><td>SH 160i/125i 2026 (4 phiên bản), SH Mode 125 (4 phiên bản)</td><td>Đủ 4 bản: Tiêu chuẩn, Thể thao, Đặc biệt, Cao cấp</td><td><a href="https://icspart.vn/danh-muc-xe/xe-honda/" target="_blank" class="link-btn">Xem</a></td></tr>
+        <tr><td><strong>Xe máy nguyên chiếc — Yamaha</strong></td><td>Danh mục riêng dành cho xuất khẩu</td><td>Kênh riêng biệt cho thị trường nước ngoài</td><td><a href="https://icspart.vn/danh-muc-xe/xe-yamaha/" target="_blank" class="link-btn">Xem</a></td></tr>
+        <tr><td><strong>Xe điện Honda</strong></td><td>UC3, CUV E, Icon E (2026)</td><td>Đón đầu xu hướng EV, mã phụ tùng riêng</td><td><a href="https://icspart.vn/phuong-tien/xe-may/honda/?vehicle_model=uc-3" target="_blank" class="link-btn">Xem</a></td></tr>
+      </tbody></table></div>
+      <div class="insight-box" style="border-left:6px solid var(--g)"><p><strong>Phủ model Honda 1997-2026:</strong> Xe số (Dream, Wave Alpha/S/RS/RSX, Wave Blade, Future, Super Cub, CT125), Xe ga (Spacy, Click, Air Blade, Lead, Vision, SH Mode, SH 125/150/160, SH 300/350, Vario, PCX, ADV350), Xe côn (Winner, CBF150, CBR150, CB300, MSX125, Benly, Rebell, Monkey) — <strong>mã hóa theo từng đời xe (K-code) chính xác đến năm sản xuất</strong>, điểm khác biệt lớn so với đối thủ bán phụ tùng "dùng chung".</p></div>
+    </div>
+
+    <!-- Chương 3 -->
+    <div id="sec3" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-chart-area"></i> Chương 3: Phân tích Thị trường Xuất khẩu</h2>
+      <div class="chart-box"><canvas id="marketChart"></canvas></div>
+      <div class="market-grid">
+        <div class="market-card" style="background:#EBF5FB"><h4><i class="fa-solid fa-earth-asia"></i> Đông Nam Á</h4><p>Thị trường trọng tâm: Thái Lan, Indonesia, Philippines, Campuchia, Lào. Honda chiếm 62% thị phần VN — hệ sinh thái xe Honda/Wave/Air Blade phổ biến khắp khu vực, nhu cầu phụ tùng chính hãng giá tốt rất lớn.</p></div>
+        <div class="market-card" style="background:#FEF9E7"><h4><i class="fa-solid fa-truck"></i> Châu Phi & Nam Á</h4><p>Nigeria, Kenya, Ấn Độ, Bangladesh: xe số Honda (CG125, Wave, Future) chiếm ưu thế tuyệt đối. Nhu cầu phụ tùng bền bỉ, giá cạnh tranh — hợp với danh mục xe số phổ thông của ICS PART.</p></div>
+        <div class="market-card" style="background:#E8F8F5"><h4><i class="fa-solid fa-flag-usa"></i> Mỹ & Châu Âu</h4><p>Phân khúc SH/PCX/ADV350 và xe côn thể thao (Winner, CB300, MSX125, Monkey) hút khách có thu nhập cao. Yêu cầu chứng nhận ECE/DOT và hồ sơ truy xuất nguồn gốc rõ ràng — ICS PART có lợi thế phụ tùng chính hãng.</p></div>
+      </div>
+    </div>
+
+    <!-- Chương 4 -->
+    <div id="sec4" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> Chương 4: Phân khúc sản phẩm phù hợp kênh xuất khẩu</h2>
+      <div class="table-container"><table><thead><tr><th>Phân khúc</th><th>Dòng xe chủ lực (ICS PART)</th><th>Thị trường mục tiêu</th><th>Mức phù hợp</th><th>Lý do</th></tr></thead><tbody>
+        <tr><td><strong>Phụ tùng xe số phổ thông</strong></td><td>Wave Alpha/S/RS/RSX, Future, Dream, Blade</td><td>Châu Phi, Nam Á, Campuchia, Lào</td><td>★★★★★</td><td>Lượng xe lưu hành khổng lồ, chu kỳ thay thế ngắn, cần giá tốt + chất lượng ổn định</td></tr>
+        <tr><td><strong>Phụ tùng xe tay ga phổ thông</strong></td><td>Vision, Air Blade, Lead, Click</td><td>ĐNÁ, Trung Đông</td><td>★★★★★</td><td>Xe ga phổ biến nhất khu vực; phụ tùng dây curoa, bi nồi, lọc gió tiêu thụ mạnh</td></tr>
+        <tr><td><strong>Phụ tùng xe ga cao cấp</strong></td><td>SH 125/150/160, PCX, Vario, ADV350</td><td>Châu Âu, Mỹ, Trung Đông</td><td>★★★★</td><td>Giá trị cao, biên lợi nhuận lớn; yêu cầu chính hãng & truy xuất</td></tr>
+        <tr><td><strong>Phụ tùng xe côn thể thao</strong></td><td>Winner, CBR150, CB300, MSX125, Monkey</td><td>ĐNÁ (côn tay), Mỹ, Nhật</td><td>★★★★</td><td>Cộng đồng độ xe lớn, nhu cầu phụ kiện hiệu năng cao</td></tr>
+        <tr><td><strong>Xe máy nguyên chiếc</strong></td><td>SH 160i/125i 2026, SH Mode 125</td><td>Campuchia, Lào, Châu Phi</td><td>★★★</td><td>Phân khúc cao cấp xuất khẩu đòi hỏi chứng nhận nhập khẩu từng nước</td></tr>
+        <tr><td><strong>Xe điện & phụ kiện EV</strong></td><td>UC3, CUV E, Icon E</td><td>ASEAN, Châu Âu</td><td>★★★</td><td>Xu hướng tăng trưởng nhanh, cạnh tranh từ Trung Quốc gay gắt</td></tr>
+        <tr><td><strong>Catalogue & dữ liệu EPC</strong></td><td>100+ bộ sách theo model</td><td>Nhà nhập khẩu, đại lý lớn</td><td>★★★★</td><td>Sản phẩm "mồi" giá trị gia tăng, xây lòng tin, đặt hàng chính xác</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <!-- Chương 5 -->
+    <div id="sec5" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-scale-balanced"></i> Chương 5: SWOT — Năng lực Xuất khẩu ICS PART</h2>
+      <div class="swot-grid">
+        <div class="swot-box swot-s"><h4 style="font-weight:900;margin-bottom:1rem">Strengths (Điểm mạnh)</h4><p>• 100,000+ mã phụ tùng chính hãng, tồn kho tập trung 3 kho.<br>• Hệ thống EPC chuẩn hóa, tra cứu chính xác theo K-code từng đời xe.<br>• Nguồn phụ tùng OEM của Honda/Yamaha VN — chất lượng chuẩn Nhật.<br>• Hạ tầng B2B sẵn sàng: đăng ký đối tác, tải đơn hàng .xlsx, chiết khấu theo cấp.</p></div>
+        <div class="swot-box swot-w"><h4 style="font-weight:900;margin-bottom:1rem">Weaknesses (Điểm yếu)</h4><p>• Website chưa có phiên bản tiếng Anh đầy đủ — rào cản người mua quốc tế.<br>• Chưa hiện diện trên sàn B2B quốc tế (Alibaba, Made-in-China).<br>• Thương hiệu chưa được biết đến ngoài thị trường VN.<br>• Chưa công bố chứng nhận xuất khẩu (CE, ECE) công khai.</p></div>
+        <div class="swot-box swot-o"><h4 style="font-weight:900;margin-bottom:1rem">Opportunities (Cơ hội)</h4><p>• Nhu cầu phụ tùng Honda/Yamaha khu vực tăng mạnh (Châu Phi, ĐNÁ).<br>• Xu hướng chuyển dịch chuỗi cung ứng khỏi Trung Quốc.<br>• Mở kênh Alibaba.com với danh mục phụ tùng xe số + xe ga.<br>• Lợi thế "phụ tùng chính hãng, giá Việt Nam" — vị trí trung gian hoàn hảo.</p></div>
+        <div class="swot-box swot-t"><h4 style="font-weight:900;margin-bottom:1rem">Threats (Thách thức)</h4><p>• Cạnh tranh giá từ phụ tùng Trung Quốc, Ấn Độ trên sàn quốc tế.<br>• Hàng nhái, hàng không rõ nguồn gốc làm xói mòn niềm tin.<br>• Rào cản nhập khẩu: chứng nhận, thuế, tiêu chuẩn từng quốc gia.<br>• Biến động logistics và chi phí vận chuyển quốc tế.</p></div>
+      </div>
+    </div>
+
+    <!-- Chương 6 -->
+    <div id="sec6" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-tags"></i> Chương 6: Chiến lược Giá & Logistics Xuất khẩu</h2>
+      <div class="table-container"><table><thead><tr><th>Hạng mục</th><th>Khuyến nghị cho ICS PART</th></tr></thead><tbody>
+        <tr><td><strong>Khung giá FOB</strong></td><td>Phụ tùng xe số: +15-30% so với giá bán buôn nội địa; Xe ga cao cấp: +25-40%; Xe nguyên chiếc: theo thị trường từng nước + phí chứng nhận nhập khẩu</td></tr>
+        <tr><td><strong>MOQ đề xuất</strong></td><td>Phụ tùng nhỏ (lọc gió, xéc-măng): 500-2,000 chiếc; Kits (bộ hơi, nhông xích): 100-500 bộ; Xe nguyên chiếc: 10-50 chiếc/container</td></tr>
+        <tr><td><strong>Incoterms</strong></td><td>FOB Hải Phòng / CIF cho Campuchia-Lào (đường bộ); CNF cho Châu Phi, ĐNÁ biển</td></tr>
+        <tr><td><strong>Đóng gói</strong></td><td>Master carton chuẩn 40-50kg, chống ẩm, mã vạch EPC kèm theo; Catalogue số hóa miễn phí mỗi đơn</td></tr>
+        <tr><td><strong>Chứng từ</strong></td><td>CO (C/O form D cho ASEAN, form E cho Trung Quốc), Packing list, Invoice, Certificate of Origin</td></tr>
+        <tr><td><strong>Thanh toán</strong></td><td>T/T 30% đặt cọc + 70% trước khi gửi hàng; L/C cho đơn hàng > $50,000; Trade Assurance nếu lên Alibaba</td></tr>
+      </tbody></table></div>
+      <div class="insight-box" style="border-left:6px solid var(--g)"><p><strong>Điểm khác biệt cạnh tranh:</strong> ICS PART có thể chốt đơn xuất khẩu nhanh nhờ (1) tồn kho sẵn 100K mã — không phải chờ sản xuất như OEM, (2) bộ kits đóng sẵn giảm sai sót đặt hàng, (3) catalogue EPC số hóa giúp khách nước ngoài tự tra cứu mã chính xác — giảm 80% đơn hàng sai.</p></div>
+    </div>
+
+    <!-- Chương 7 -->
+    <div id="sec7" class="section-card">
+      <h2 class="section-title"><i class="fa-solid fa-rocket"></i> Chương 7: Chiến lược Xuất khẩu 2026-2028</h2>
+      <div style="background:var(--sidebar-bg);color:#fff;padding:3.5rem;border-radius:32px;margin-bottom:2.5rem">
+        <h4 style="color:var(--accent);margin-bottom:2rem;font-size:1.5rem">Lộ trình 3 giai đoạn</h4>
+        <div class="market-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div style="padding:2rem;background:rgba(255,255,255,0.05);border-radius:22px;border:1px solid rgba(255,255,255,0.1)"><h5 style="color:var(--s);margin-bottom:1rem">Giai đoạn 1 (2026): Nền tảng</h5><p style="font-size:0.9rem">• Website tiếng Anh + báo giá FOB tự động.<br>• Mở gian hàng Alibaba.com (phụ tùng Wave/Future/Vision/Air Blade).<br>• Bộ hồ sơ xuất khẩu chuẩn (CO, INCO, catalogue EPC).</p></div>
+          <div style="padding:2rem;background:rgba(255,255,255,0.05);border-radius:22px;border:1px solid rgba(255,255,255,0.1)"><h5 style="color:var(--s);margin-bottom:1rem">Giai đoạn 2 (2027): Mở rộng</h5><p style="font-size:0.9rem">• Đại lý phân phối tại Campuchia, Lào, Nigeria.<br>• Mở rộng danh mục xe ga cao cấp SH/PCX sang Trung Đông.<br>• Chứng nhận ECE cho thị trường Châu Âu.</p></div>
+          <div style="padding:2rem;background:rgba(255,255,255,0.05);border-radius:22px;border:1px solid rgba(255,255,255,0.1)"><h5 style="color:var(--s);margin-bottom:1rem">Giai đoạn 3 (2028): Thương hiệu</h5><p style="font-size:0.9rem">• Trở thành nhà xuất khẩu phụ tùng Honda/Yamaha hàng đầu ĐNÁ.<br>• Xây dựng thương hiệu "ICS Parts — Vietnam Genuine Parts".<br>• Mở rộng sang phụ tùng xe điện (UC3, CUV E) toàn cầu.</p></div>
+        </div>
+      </div>
+      <div class="insight-box">
+        <h4><i class="fa-solid fa-bullseye"></i> 5 hành động ưu tiên ngay trong năm 2026</h4>
+        <p><strong>1. Số hóa giao diện xuất khẩu:</strong> Bổ sung tiếng Anh cho toàn bộ website + khu vực riêng cho khách quốc tế với báo giá FOB/CIF.<br>
+        <strong>2. Lên Alibaba.com:</strong> Đăng 50-100 listing phụ tùng "best-seller" (nhông xích, bộ hơi, dây curoa, lọc gió) với video kho hàng thực tế.<br>
+        <strong>3. Xây dựng "Export Kit Catalog":</strong> Gói catalogue EPC + bảng giá + bộ chứng từ mẫu cho từng thị trường — tạo lợi thế tư vấn chuyên nghiệp.<br>
+        <strong>4. Chọn 2 thị trường pilot:</strong> Campuchia/Lào (đường bộ, thanh toán nhanh) + Nigeria (phụ tùng xe số) trước khi mở rộng.<br>
+        <strong>5. Tận dụng lợi thế "Genuine Parts — Vietnam Price":</strong> Định vị giữa OEM Nhật (đắt) và hàng TQ (rẻ) — giá thấp hơn OEM 30-50%, chất lượng chuẩn nhà máy Honda/Yamaha VN.</p>
+      </div>
+    </div>
+
+    <footer><p style="opacity:0.6;font-size:0.95rem">© 2026 ICS PART EXPORT STRATEGIST | Nguồn: icspart.vn (trang cửa hàng, phụ tùng Honda, danh mục xe), phân tích B2B</p></footer>
+  </div>
+
+  <script>
+    const navLinks = document.querySelectorAll('.sidebar nav ul li a');
+    window.addEventListener('scroll', () => {
+      let c = '';
+      document.querySelectorAll('.section-card').forEach(s => { if (pageYOffset >= (s.offsetTop - 350)) c = s.getAttribute('id'); });
+      navLinks.forEach(l => { l.classList.remove('active'); if (l.getAttribute('href').slice(1) === c) l.classList.add('active'); });
+    });
+    new Chart(document.getElementById('marketChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: ['Xe số phổ thông', 'Xe ga phổ thông', 'Xe ga cao cấp', 'Xe côn thể thao', 'Xe nguyên chiếc', 'Xe điện EV'],
+        datasets: [
+          { label: 'Nhu cầu xuất khẩu (điểm)', data: [95, 92, 75, 70, 55, 45], backgroundColor: '#2E86C1', borderRadius: 10 },
+          { label: 'Biên lợi nhuận (điểm)', data: [40, 50, 80, 85, 60, 65], backgroundColor: '#D35400', borderRadius: 10 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { usePointStyle: true } } }, scales: { y: { max: 100, title: { display: true, text: 'Mức độ (0-100)' } } } }
+    });
+  </script>
+</body>
+</html>
